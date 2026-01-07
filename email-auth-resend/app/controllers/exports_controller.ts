@@ -1,6 +1,6 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import ExcelJS from 'exceljs'
-import User from '#models/user'  // अपना model import करें
+import User from '#models/user'  
 
 export default class ExportController {
   async exportUsers({ response }: HttpContext) {
@@ -15,23 +15,18 @@ export default class ExportController {
       { header: 'Email', key: 'email', width: 30 },
     ]
 
-    // Rows add करें
     users.forEach((user) => {
       worksheet.addRow({
         id: user.id,
         name: user.fullName,
         email: user.email,
-        // अपने fields add करें
       })
     })
 
-    // Optional: Styling (header bold)
     worksheet.getRow(1).font = { bold: true }
 
-    // Buffer में convert करें
     const buffer = await workbook.xlsx.writeBuffer()
 
-    // Response में headers set करें और file download करवाएं
     response.header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     response.header('Content-Disposition', 'attachment; filename=users.xlsx')
     
